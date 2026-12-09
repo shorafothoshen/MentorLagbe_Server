@@ -11,12 +11,5 @@ app.use(express.json())
 
 app.use("/api", apiRouter)
 
-app.get("/health", (_request, response) => {
-  response.json({ status: "ok" })
-})
+export default app
 
-const port = Number(process.env.PORT ?? 5000)
-
-app.listen(port, () => {
-  console.log(`MentorLagbe server listening on port ${port}`)
-})
