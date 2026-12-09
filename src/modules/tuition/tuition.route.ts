@@ -1,2 +1,5 @@
-// Tuition route definitions will be added here.
-export {}
+import { Router } from "express"
+
+const tuitionRouter = Router()
+
+export default tuitionRouter

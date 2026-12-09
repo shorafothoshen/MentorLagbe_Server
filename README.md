@@ -2,5 +2,7 @@
 
 Folder and module scaffold for the MentorLagbe Express server.
 
-The source files currently contain placeholders only. Database access, API routes,
-authentication, authorization, and error handling have not been implemented.
+The API router is mounted at `/api`, with module routers registered at
+`/api/applications`, `/api/tuitions`, and `/api/admin`. Endpoint handlers,
+database access, authentication, authorization, and error handling have not
+been implemented.

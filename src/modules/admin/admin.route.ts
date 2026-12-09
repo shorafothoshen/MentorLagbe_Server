@@ -1,2 +1,5 @@
-// Admin route definitions will be added here.
-export {}
+import { Router } from "express"
+
+const adminRouter = Router()
+
+export default adminRouter

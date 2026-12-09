@@ -1,2 +1,5 @@
-// Application route definitions will be added here.
-export {}
+import { Router } from "express";
+
+const applicationRouter = Router();
+
+export default applicationRouter;
