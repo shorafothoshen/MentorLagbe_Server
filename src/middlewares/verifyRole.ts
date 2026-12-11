@@ -1,7 +1,7 @@
 import type { RequestHandler } from "express";
 
 import { HttpError } from "./errorHandler.ts";
-import type { UserRole } from "../modules/application/application.interface.ts";
+import type { UserRole } from "../types/databseCollectionsTypes.ts";
 
 function verifyRole(role: UserRole): RequestHandler {
   return (request, response, next) => {
