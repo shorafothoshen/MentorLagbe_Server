@@ -1,8 +1,9 @@
-import "dotenv/config"
-import app from "../app.ts"
+import "dotenv/config";
 
-const port = Number(process.env.PORT ?? 5000)
+import app from "../app.ts";
+import { connectToMongoDB } from "./db.ts";
 
-app.listen(port, () => {
-  console.log(`MentorLagbe server listening on port ${port}`)
-})
+const port = process.env.PORT || 5000;
+
+await connectToMongoDB();
+app.listen(port, () => console.log(`MentorLagbe API running on port ${port}`));

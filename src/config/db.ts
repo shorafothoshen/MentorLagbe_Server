@@ -1,20 +1,31 @@
 import { MongoClient } from 'mongodb';
+import { Bookmark, Payment, User,Application, Tuition } from '../types/databseCollectionsTypes.ts';
 
-const client = new MongoClient(process.env.MONGODB_DATABASE_URI as string);
+const mongoUri = process.env.MONGODB_DATABASE_URI;
 
-export async function connectToMongoDB() {
-  try {
-    await client.connect();
-    console.log("You successfully connected to MongoDB!");
-    return client;
-  } catch (err) {
-    console.dir(err);
-  }
+if (!mongoUri) {
+  throw new Error("MONGODB_DATABASE_URI must be set before the server starts.");
 }
 
-export const db = client.db("Mentor_Lagbe"); 
+export const client = new MongoClient(mongoUri);
+let connection: Promise<MongoClient> | undefined;
+
+export async function connectToMongoDB() {
+  connection ??= client.connect();
+  await connection;
+  return client;
+}
+
+export const db = client.db("Mentor_Lagbe");
+
+export const users = db.collection<User>("user");
+export const tuitions = db.collection<Tuition>("tuitions");
+export const applications = db.collection<Application>("applications");
+export const payments = db.collection<Payment>("payments");
+export const bookmarks = db.collection<Bookmark>("bookmarks");
 
 // Call this only when your application terminates
 export async function disconnectFromMongoDB() {
+  connection = undefined;
   await client.close();
 }
