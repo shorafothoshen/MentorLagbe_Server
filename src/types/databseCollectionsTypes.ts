@@ -11,6 +11,7 @@ export type ApprovalStatus = "Pending" | "Approved" | "Rejected";
 
 
 export interface User {
+  id: string;
   name: string;
   email: string;
   image?: string | null;

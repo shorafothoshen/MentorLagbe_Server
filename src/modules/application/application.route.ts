@@ -38,7 +38,24 @@ router.post("/", verifyToken, verifyStudent, async (request, response) => {
   };
 
   // the unique index on (tuitionId, studentEmail) rejects a duplicate application
-  const result = await applications.insertOne(application);
+  let result;
+  try {
+    result = await applications.insertOne(application);
+  } catch (error) {
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      error.code === 11000
+    ) {
+      throw new HttpError(
+        409,
+        "You have already applied to this tuition. Track its status from My Applications.",
+      );
+    }
+    throw error;
+  }
+
   response.status(201).json({ _id: result.insertedId, ...application });
 });
 

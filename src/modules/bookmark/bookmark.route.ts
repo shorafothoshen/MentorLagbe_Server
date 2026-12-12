@@ -33,6 +33,14 @@ router.get("/", async (request, response) => {
   response.json(result);
 });
 
+// Halka endpoint: client shudhu count jante chay (free limit check)
+router.get("/count", async (request, response) => {
+  const count = await bookmarks.countDocuments({
+    userEmail: request.user!.email,
+  });
+  response.json({ count, limit: FREE_BOOKMARK_LIMIT });
+});
+
 router.post("/", async (request, response) => {
   const { email } = request.user!;
   const tuitionId = toObjectId(request.body?.tuitionId);
